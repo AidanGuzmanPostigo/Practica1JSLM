@@ -7,12 +7,12 @@ const welcome = document.querySelector("#saludar");
 const deleteForm = document.querySelector("#reset");
 const cssButton  = document.querySelector("#cssButton");
 const applyCss = document.querySelectorAll("*");
-form.addEventListener("submit", function (){
+form.addEventListener("submit", function (event){
     event.preventDefault();
     name = nameForm.value;
     age = ageForm.value;
 });
-welcome.addEventListener("click", function(){
+welcome.addEventListener("click", function(event){
     write.textContent = "";
     if (name != null && age != null){
         alert(`Hola ${name}!`);
@@ -30,7 +30,7 @@ welcome.addEventListener("click", function(){
         alert("Introduce y envia los datos antes de pedir el saludo.");
     }
 });
-deleteForm.addEventListener("click", function (){
+deleteForm.addEventListener("click", function (event){
     name = null;
     age = null;
     write.textContent = "";
@@ -39,7 +39,7 @@ deleteForm.addEventListener("click", function (){
         item.style.color = 'black';
     }
 });
-cssButton.addEventListener("click", function (){
+cssButton.addEventListener("click", function (event){
     for (const item of applyCss){
         item.style.backgroundColor = 'green';
         item.style.color = 'blue';
