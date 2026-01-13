@@ -5,11 +5,12 @@ const form = document.querySelector(".contacto");
 const write = document.querySelector("#vacio");
 const welcome = document.querySelector("#saludar");
 const deleteForm = document.querySelector("#reset");
+const cssButton  = document.querySelector("#cssButton");
+const applyCss = document.querySelectorAll("*");
 form.addEventListener("submit", function (){
     event.preventDefault();
     name = nameForm.value;
     age = ageForm.value;
-    alert("Se han almacenado los datos.");
 });
 welcome.addEventListener("click", function(){
     write.textContent = "";
@@ -21,7 +22,6 @@ welcome.addEventListener("click", function(){
             write.textContent += "🥛";
             } 
         } else {
-            write.textContent.replaceAll
             for (let i = 1; i<=age;i++){
             write.textContent += "🍺";
             }
@@ -34,5 +34,14 @@ deleteForm.addEventListener("click", function (){
     name = null;
     age = null;
     write.textContent = "";
-    alert("Se han borrado los datos, limpiado la página y el formulario.");
+    for (const item of applyCss){
+        item.style.backgroundColor = 'white';
+        item.style.color = 'black';
+    }
+});
+cssButton.addEventListener("click", function (){
+    for (const item of applyCss){
+        item.style.backgroundColor = 'green';
+        item.style.color = 'blue';
+    }
 });
